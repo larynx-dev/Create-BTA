@@ -13,6 +13,9 @@
 	"entrypoints": {
 		"main": [
 			"larynx.dev.cogwork.Cogwork"
+		],
+		"client": [
+			"larynx.dev.cogwork.client.CogworkClient"
 		]
 	},
 	"mixins": [

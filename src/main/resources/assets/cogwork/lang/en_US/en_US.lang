@@ -1,0 +1,16 @@
+tile.cogwork.shaft.name=Shaft
+tile.cogwork.shaft.desc=Passes rotation along its axis.
+tile.cogwork.cogwheel.name=Cogwheel
+tile.cogwork.cogwheel.desc=Meshes with neighbouring cogwheels.
+tile.cogwork.large.cogwheel.name=Large Cogwheel
+tile.cogwork.large.cogwheel.desc=Drives small cogwheels at twice the speed.
+tile.cogwork.hand.crank.name=Hand Crank
+tile.cogwork.hand.crank.desc=Hold to turn, sneak to turn backwards.
+tile.cogwork.gearbox.name=Gearbox
+tile.cogwork.gearbox.desc=Takes rotation around a corner.
+tile.cogwork.clutch.name=Clutch
+tile.cogwork.clutch.desc=Disconnects while powered.
+tile.cogwork.gearshift.name=Gearshift
+tile.cogwork.gearshift.desc=Reverses rotation while powered.
+tile.cogwork.motor.name=Creative Motor
+tile.cogwork.motor.desc=Endless rotation. Click to change speed, sneak to reverse.
