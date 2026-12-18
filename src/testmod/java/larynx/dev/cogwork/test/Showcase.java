@@ -1,6 +1,7 @@
 package larynx.dev.cogwork.test;
 
 import larynx.dev.cogwork.CogworkBlocks;
+import larynx.dev.cogwork.CogworkItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
@@ -56,9 +57,9 @@ public final class Showcase {
 		if (this.ticks < BUILD) {
 			return;
 		}
-		this.view(mc, 0, 3.2, 9, 180, 18, 110);
-		this.view(mc, 4.5, 2.6, 4.5, 215, 22, 150);
-		this.view(mc, -3, 2.5, 5, 180, 20, 190);
+		this.view(mc, 0, 5.5, 11, 180, 25, 110);
+		this.view(mc, 1.5, 4, 8, 180, 30, 150);
+		this.view(mc, -1, 3.2, 7.5, 180, 28, 190);
 		if (this.ticks == 230) {
 			mc.shutdown();
 		}
@@ -121,10 +122,22 @@ public final class Showcase {
 		t.set(6, 0, 0, CogworkBlocks.COGWHEEL, Axis.Y);
 		t.set(-4, 1, 0, Blocks.BLOCK_REDSTONE, 0);
 
+		// Machines in a second row
+		t.set(-6, 0, 4, CogworkBlocks.MOTOR, Side.EAST);
+		t.set(-5, 0, 4, CogworkBlocks.SHAFT, Axis.X);
+		t.set(-4, 0, 4, CogworkBlocks.DRILL, Side.EAST);
+		t.set(-1, 0, 4, CogworkBlocks.MOTOR, Side.TOP);
+		t.set(-1, 1, 4, CogworkBlocks.MILLSTONE, 0);
+		t.set(1, 0, 4, CogworkBlocks.MOTOR, Side.TOP);
+		t.set(1, 1, 4, CogworkBlocks.FAN, Side.TOP);
+		t.set(4, 1, 4, CogworkBlocks.WATER_WHEEL, Axis.Z);
+		t.set(4, 1, 3, CogworkBlocks.SHAFT, Axis.Z);
+
 		Block<?>[] items = {
 			CogworkBlocks.SHAFT, CogworkBlocks.COGWHEEL, CogworkBlocks.LARGE_COGWHEEL, CogworkBlocks.GEARBOX,
-			CogworkBlocks.CLUTCH, CogworkBlocks.GEARSHIFT, CogworkBlocks.MOTOR, CogworkBlocks.HAND_CRANK
+			CogworkBlocks.WATER_WHEEL, CogworkBlocks.MILLSTONE, CogworkBlocks.DRILL, CogworkBlocks.FAN
 		};
+		mc.thePlayer.inventory.setItem(items.length, new ItemStack(CogworkItems.GAUGE));
 		for (int i = 0; i < items.length; i++) {
 			mc.thePlayer.inventory.setItem(i, new ItemStack(items[i]));
 		}
