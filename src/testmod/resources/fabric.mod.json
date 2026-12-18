@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "cogwork-test",
+	"version": "1.0.0",
+	"name": "Cogwork Tests",
+	"environment": "*",
+	"mixins": [
+		"cogwork-test.mixins.json"
+	],
+	"depends": {
+		"cogwork": "*"
+	}
+}

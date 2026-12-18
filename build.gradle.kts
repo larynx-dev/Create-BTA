@@ -14,7 +14,22 @@ val javaVersion: Provider<Int> = libs.versions.java.map { it.toInt() }
 base.archivesName = modName
 group = modGroup.get()
 version = modVersion
+sourceSets {
+	// Runs inside of an actual server, see the kineticTest run configuration
+	create("testmod") {
+		compileClasspath += main.get().compileClasspath + main.get().output
+		runtimeClasspath += main.get().runtimeClasspath + main.get().output
+	}
+}
 loom {
+	runs {
+		register("kineticTest") {
+			server()
+			configName = "Kinetic Test"
+			source(sourceSets["testmod"])
+			runDir("build/run-test")
+		}
+	}
 	val btaChannel = libs.versions.btaChannel.get()
 	val btaVersion = (if (btaChannel == "nightly") "" else "v") + libs.versions.bta.get()
     customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${btaChannel}/$btaVersion/manifest.json")
@@ -84,6 +99,17 @@ val licenseFile = run {
 	}
 }
 tasks {
+	val prepareKineticTest by registering {
+		val directory = layout.buildDirectory.dir("run-test")
+		outputs.upToDateWhen { false }
+		doLast {
+			val runDirectory = directory.get().asFile
+			runDirectory.deleteRecursively()
+			runDirectory.mkdirs()
+			runDirectory.resolve("server.properties").writeText("server-port=25599\nonline-mode=false\nview-distance=4\nspawn-monsters=false\nspawn-animals=false\n")
+		}
+	}
+	matching { it.name == "runKineticTest" }.configureEach { dependsOn(prepareKineticTest) }
 	withType<JavaCompile>().configureEach {
 		options.encoding = "UTF-8"
 		sourceCompatibility = javaVersion.get().toString()
