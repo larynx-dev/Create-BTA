@@ -20,7 +20,7 @@ public class CogworkClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ClientEvents.BLOCK_MODEL_RELOAD.listen(Key.of(Cogwork.MOD_ID), CogworkClient::registerBlockModels);
 		ClientEvents.ITEM_MODEL_RELOAD.listen(Key.of(Cogwork.MOD_ID), dispatcher ->
-			dispatcher.addDispatch(CogworkItems.GAUGE, new ItemModelStandard(CogworkItems.GAUGE, "cogwork")));
+			dispatcher.addDispatch(CogworkItems.GAUGE, new ItemModelStandard(CogworkItems.GAUGE)));
 		ClientEvents.TILE_ENTITY_RENDERER_RELOAD.listen(Key.of(Cogwork.MOD_ID), CogworkClient::registerRenderers);
 	}
 

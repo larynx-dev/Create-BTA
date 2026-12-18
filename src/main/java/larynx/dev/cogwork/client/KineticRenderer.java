@@ -39,12 +39,22 @@ public class KineticRenderer<T extends TileEntityKinetic> extends TileEntityRend
 		GLRenderer.disableState(State.BLEND);
 		GLRenderer.enableState(State.CULL_FACE);
 		tessellator.startDrawingQuads();
-		tessellator.setLightmapCoord1i(te.worldObj.getLightIndex(te.tilePos, 0));
+		tessellator.setLightmapCoord1i(te.worldObj.getLightIndex(getLightPos(te), 0));
 		tessellator.setTranslation(x + 0.5, y + 0.5, z + 0.5);
 		tessellator.setColorOpaque3f(1, 1, 1);
 		mesh.emit(tessellator, transform);
 		tessellator.setTranslation(0, 0, 0);
 		tessellator.draw();
+	}
+
+	/** It is pitch black inside of solid blocks, their moving parts are lit by the block they reach into. */
+	private static TilePos getLightPos(TileEntityKinetic te) {
+		if (!te.getBlock().isSolidRender()) {
+			return te.tilePos;
+		}
+		Side side = te.getKineticBlock() instanceof BlockLogicFacingKinetic
+			? BlockLogicFacingKinetic.getFacing(te.getKineticData()) : Side.TOP;
+		return te.tilePos.add(side, new TilePos());
 	}
 
 	protected static float getAngle(TileEntityKinetic te, float partialTick) {
