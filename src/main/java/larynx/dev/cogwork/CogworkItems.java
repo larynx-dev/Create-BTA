@@ -8,7 +8,7 @@ public final class CogworkItems {
 	private static final int FIRST_ID = 21400;
 
 	public static final Item GAUGE = new ItemBuilder(Cogwork.MOD_ID)
-		.build(new ItemGauge("item.gauge", "cogwork:item/gauge", FIRST_ID));
+		.build(new ItemGauge("gauge", "cogwork:item/gauge", FIRST_ID));
 
 	private CogworkItems() {
 	}
