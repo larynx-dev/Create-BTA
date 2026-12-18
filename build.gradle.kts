@@ -29,6 +29,13 @@ loom {
 			source(sourceSets["testmod"])
 			runDir("build/run-test")
 		}
+		register("showcase") {
+			client()
+			configName = "Showcase"
+			source(sourceSets["testmod"])
+			runDir("build/run-showcase")
+			property("cogwork.showcase", "true")
+		}
 	}
 	val btaChannel = libs.versions.btaChannel.get()
 	val btaVersion = (if (btaChannel == "nightly") "" else "v") + libs.versions.bta.get()
