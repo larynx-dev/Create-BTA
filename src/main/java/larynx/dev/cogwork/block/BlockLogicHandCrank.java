@@ -1,5 +1,6 @@
 package larynx.dev.cogwork.block;
 
+import larynx.dev.cogwork.item.ItemGauge;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.material.Material;
 import net.minecraft.core.entity.Mob;
@@ -43,6 +44,9 @@ public class BlockLogicHandCrank extends BlockLogicFacingKinetic {
 
 	@Override
 	public boolean onInteracted(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Player player, @Nullable Side side, double xHit, double yHit) {
+		if (ItemGauge.isHeldBy(player)) {
+			return false;
+		}
 		if (!world.isClientSide && world.getTileEntity(tilePos) instanceof TileEntityHandCrank crank) {
 			crank.turn(player.isSneaking());
 		}

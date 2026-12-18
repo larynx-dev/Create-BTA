@@ -28,6 +28,10 @@ public final class KineticMeshes {
 		MESHES.put(CogworkBlocks.COGWHEEL, cogwheel(CogSize.SMALL));
 		MESHES.put(CogworkBlocks.LARGE_COGWHEEL, cogwheel(CogSize.LARGE));
 		MESHES.put(CogworkBlocks.HAND_CRANK, handCrank());
+		MESHES.put(CogworkBlocks.WATER_WHEEL, waterWheel());
+		MESHES.put(CogworkBlocks.MILLSTONE, new Mesh().box("mill_stone", -5, 8, -5, 5, 11, 5));
+		MESHES.put(CogworkBlocks.DRILL, drillHead());
+		MESHES.put(CogworkBlocks.FAN, fanBlades());
 	}
 
 	public static @Nullable Mesh get(Block<?> block) {
@@ -62,5 +66,34 @@ public final class KineticMeshes {
 		return new Mesh().add(shaft(-8, -1), new Matrix4f())
 			.box("cog_wood", -1.5f, -2, -2.5f, 1.5f, 0, 6)
 			.box("crank_grip", -1, 0, 3.5f, 1, 6, 5.5f);
+	}
+
+	private static Mesh waterWheel() {
+		Mesh mesh = new Mesh().add(shaft(-8, 8), new Matrix4f());
+		mesh.ring(8, 0, new Mesh().box("wheel_paddle", -0.75f, -6.5f, 2, 0.75f, 6.5f, 14));
+		for (float y : new float[]{-5, 5}) {
+			float segment = (float) (10 * Math.tan(Math.PI / 8)) + 0.05f;
+			mesh.ring(8, 22.5f, new Mesh().box("cog_wood", -segment, y - 1, 9, segment, y + 1, 10));
+		}
+		return mesh;
+	}
+
+	/** Steps that get narrower towards the tip, each turned a little further. */
+	private static Mesh drillHead() {
+		Mesh mesh = new Mesh();
+		for (int i = 0; i < 5; i++) {
+			float half = 5 - i;
+			mesh.add(new Mesh().box("cog_rim", -half, 8 + i * 1.6f, -half, half, 9.6f + i * 1.6f, half), new Matrix4f().rotateY(i * 0.35f));
+		}
+		return mesh;
+	}
+
+	private static Mesh fanBlades() {
+		Mesh mesh = new Mesh().box("shaft_end", -1.5f, 8, -1.5f, 1.5f, 10, 1.5f);
+		for (int i = 0; i < 4; i++) {
+			Matrix4f transform = new Matrix4f().rotateY((float) (Math.PI / 2 * i)).translate(0, 9, 0).rotateZ(0.5f);
+			mesh.add(new Mesh().box("cog_rim", -1.75f, -0.25f, 1.5f, 1.75f, 0.25f, 7), transform);
+		}
+		return mesh;
 	}
 }
