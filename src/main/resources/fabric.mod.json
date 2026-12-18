@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "cogwork",
+	"version": "${version}",
+	"name": "Cogwork",
+	"description": "Rotational power, cogwheels and machines for Better than Adventure. The kinetic simulation is ported from Create.",
+	"authors": [
+		"larynx-dev"
+	],
+	"contact": {},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"larynx.dev.cogwork.Cogwork"
+		]
+	},
+	"mixins": [
+		"cogwork.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${fabricloader}",
+		"minecraft": "*",
+		"halplibe": ">=6.2.0",
+		"java": ">=${java}"
+	}
+}
