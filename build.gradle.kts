@@ -34,7 +34,7 @@ loom {
 			configName = "Showcase"
 			source(sourceSets["testmod"])
 			runDir("build/run-showcase")
-			property("cogwork.showcase", "true")
+			property("createbta.showcase", "true")
 		}
 	}
 	val btaChannel = libs.versions.btaChannel.get()

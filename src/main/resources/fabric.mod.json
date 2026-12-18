@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "cogwork",
+	"id": "create-bta",
 	"version": "${version}",
-	"name": "Cogwork",
+	"name": "Create-BTA",
 	"description": "Rotational power, cogwheels and machines for Better than Adventure. The kinetic simulation is ported from Create.",
 	"authors": [
 		"larynx-dev"
@@ -12,14 +12,14 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"larynx.dev.cogwork.Cogwork"
+			"larynx.dev.createbta.CreateBTA"
 		],
 		"client": [
-			"larynx.dev.cogwork.client.CogworkClient"
+			"larynx.dev.createbta.client.CreateBTAClient"
 		]
 	},
 	"mixins": [
-		"cogwork.mixins.json"
+		"create-bta.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=${fabricloader}",

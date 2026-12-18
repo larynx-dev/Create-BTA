@@ -1,8 +1,8 @@
-# Cogwork
+# Create-BTA
 
 Rotational power for [Better than Adventure](https://www.betterthanadventure.net/) 8.0.1: shafts, cogwheels and the machines they drive.
 
-The kinetic simulation is ported from [Create](https://github.com/Creators-of-Create/Create) (MIT). All textures and models are original, none of Create's assets are included. Cogwork is not affiliated with or endorsed by the Create team.
+The kinetic simulation is ported from [Create](https://github.com/Creators-of-Create/Create) (MIT). All textures and models are original, none of Create's assets are included. Create-BTA is not affiliated with or endorsed by the Create team.
 
 ## Blocks
 
