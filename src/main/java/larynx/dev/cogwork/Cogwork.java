@@ -11,6 +11,7 @@ public class Cogwork implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		CogworkBlocks.init();
 		LOGGER.info("Cogwork initialized.");
 	}
 }
